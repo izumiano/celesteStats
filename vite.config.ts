@@ -26,11 +26,11 @@ export default defineConfig(({ mode }) => {
 		],
 		base: "/celesteStats/",
 		build: {
-			rollupOptions: {
+			rolldownOptions: {
 				input: {
-					main: resolve(__dirname, "index.html"),
-					resetStats: resolve(__dirname, "resetStats/index.html"),
-					maps: resolve(__dirname, "maps/index.html"),
+					main: resolve(import.meta.dirname, "index.html"),
+					resetStats: resolve(import.meta.dirname, "resetStats/index.html"),
+					maps: resolve(import.meta.dirname, "maps/index.html"),
 				},
 				output: {
 					// ==For GitHub Pages==
