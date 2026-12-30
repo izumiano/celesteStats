@@ -1,13 +1,13 @@
 import path, { resolve } from "node:path";
 import logPlugin from "@izumiano/vite-plugin-logger";
 import { biomePlugin } from "@pbr1111/vite-plugin-biome";
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
 	const { VITE_TRACE, VITE_DO_SERVER_LOG, VITE_LOG_URL } = loadEnv(
 		mode,
-		path.resolve(__dirname),
+		path.resolve(import.meta.dirname),
 	);
 
 	const isVitest = !!process.env.VITEST;
@@ -16,12 +16,12 @@ export default defineConfig(({ mode }) => {
 		plugins: [
 			!isVitest ? biomePlugin() : undefined,
 			!isVitest
-				? logPlugin({
+				? (logPlugin({
 						mode,
 						traceEnabled: VITE_TRACE === "true",
 						doServerLog: VITE_DO_SERVER_LOG === "true",
 						logUrl: VITE_LOG_URL,
-					})
+					}) as Plugin)
 				: undefined,
 		],
 		base: "/celesteStats/",

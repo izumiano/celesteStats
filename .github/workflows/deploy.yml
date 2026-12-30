@@ -16,23 +16,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "22"
-          registry-url: "https://npm.pkg.github.com"
-          scope: "@izumiano"
-      - run: npm ci
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: npm test
-      - run: npm run build
-      - uses: actions/upload-artifact@v5
-        with:
-          name: page-artifact
-          path: dist
+    uses: ./.github/workflows/build.yml
 
   deploy-pages:
     environment:
@@ -50,7 +34,7 @@ jobs:
           name: page-artifact
           path: .
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:

@@ -1,0 +1,6 @@
+[submodule "logging/vite-logger"]
+	path = logging/vite-logger
+	url = ../vite-logger
+[submodule "logging/vite-plugin-logger"]
+	path = logging/vite-plugin-logger
+	url = ../vite-plugin-logger
